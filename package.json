@@ -1,0 +1,67 @@
+{
+  "name": "martechsync-node",
+  "version": "0.1.0",
+  "description": "TypeScript SDK and integration framework for syncing data across Marketo, Salesforce, HubSpot, databases, webhooks, and custom systems.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "martechsync": "./dist/cli/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./marketo": {
+      "types": "./dist/connectors/marketo/index.d.ts",
+      "import": "./dist/connectors/marketo/index.js"
+    },
+    "./salesforce": {
+      "types": "./dist/connectors/salesforce/index.d.ts",
+      "import": "./dist/connectors/salesforce/index.js"
+    },
+    "./hubspot": {
+      "types": "./dist/connectors/hubspot/index.d.ts",
+      "import": "./dist/connectors/hubspot/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "docs/docs",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "docs": "typedoc --options typedoc.json"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "peerDependencies": {
+    "@aws-sdk/client-sqs": "^3.0.0",
+    "amqplib": "^0.10.0",
+    "bullmq": "^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@aws-sdk/client-sqs": {
+      "optional": true
+    },
+    "amqplib": {
+      "optional": true
+    },
+    "bullmq": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "tsup": "^8.5.0",
+    "typedoc": "^0.28.5",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.2"
+  }
+}
